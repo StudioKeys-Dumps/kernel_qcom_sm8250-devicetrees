@@ -4125,3 +4125,13 @@
 #include "kona-thermal.dtsi"
 #include "kona-coresight.dtsi"
 #include "kona-walt.dtsi"
+
+&pcie0_rp {
+	#address-cells = <5>;
+	#size-cells = <0>;
+
+	cnss_pci: cnss_pci {
+		reg = <0 0 0 0 0>;
+		qcom,iommu-dma = "disabled";
+	};
+};
