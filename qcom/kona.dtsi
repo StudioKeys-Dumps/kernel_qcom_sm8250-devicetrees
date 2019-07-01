@@ -4099,6 +4099,22 @@
 		qcom,wlan-ramdump-dynamic = <0x400000>;
 		qcom,smmu-s1-enable;
 
+		interconnects = <&aggre2_noc MASTER_PCIE_0 &mc_virt SLAVE_EBI1>;
+		interconnect-names = "pcie_to_ddr";
+		qcom,icc-path-count = <1>;
+		qcom,bus-bw-cfg-count = <5>;
+		qcom,bus-bw-cfg =
+		/* no vote */
+		<0 0>,
+		/* idle: 0-18 Mbps */
+		<2250 240000>,
+		/* low: 18-60 Mbps*/
+		<7500 960000>,
+		/* medium: 60-240 Mbps */
+		<30000 5600000>,
+		/* high: 240 - 1400 Mbps */
+		<175000 9600000>;
+
 		vdd-wlan-aon-supply = <&pm8150_s6>;
 		qcom,vdd-wlan-aon-config = <950000 950000 0 0 1>;
 		vdd-wlan-dig-supply = <&pm8009_s2>;
