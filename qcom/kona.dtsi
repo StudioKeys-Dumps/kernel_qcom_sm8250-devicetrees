@@ -4105,7 +4105,7 @@
 		interconnects = <&aggre2_noc MASTER_PCIE_0 &mc_virt SLAVE_EBI1>;
 		interconnect-names = "pcie_to_ddr";
 		qcom,icc-path-count = <1>;
-		qcom,bus-bw-cfg-count = <6>;
+		qcom,bus-bw-cfg-count = <7>;
 		qcom,bus-bw-cfg =
 		/* no vote */
 		<0 0>,
@@ -4118,7 +4118,9 @@
 		/* high: 240 - 800 Mbps, ddr freq: 451.2 MHz */
 		<100000 1804800>,
 		/* very high: 800 - 1400 Mbps, ddr freq: 1555.2 MHz */
-		<175000 6220800>;
+		<175000 6220800>,
+		/* low (latency critical): 18 - 60 Mbps, ddr freq: 547.2 MHz */
+		<7500 2188800>;
 
 		vdd-wlan-aon-supply = <&pm8150_s6>;
 		qcom,vdd-wlan-aon-config = <950000 950000 0 0 1>;
