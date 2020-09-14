@@ -4101,6 +4101,7 @@
 		qcom,same-dt-multi-dev;
 		qcom,cmd_db_name = "smpf2";
 		qcom,set-wlaon-pwr-ctrl;
+		cnss-enable-self-recovery;
 
 		interconnects = <&aggre2_noc MASTER_PCIE_0 &mc_virt SLAVE_EBI1>;
 		interconnect-names = "pcie_to_ddr";
