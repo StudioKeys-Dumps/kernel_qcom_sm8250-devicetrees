@@ -2930,6 +2930,8 @@
 	qcom,glink {
 		compatible = "qcom,glink";
 	};
+
+	msm_gpu: qcom,kgsl-3d0@3d00000 { };
 };
 
 #include "kona-usb.dtsi"
