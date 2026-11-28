@@ -67,7 +67,7 @@
 			reg = <0x0a600000 0xd93c>;
 			iommus = <&apps_smmu 0x0 0x0>;
 			qcom,iommu-dma = "atomic";
-			qcom,iommu-dma-addr-pool = <0x90000000 0x60000000>;
+			memory-region = <&dwc3_mem_region_0>;
 
 			interrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
 			usb-phy = <&usb2_phy0>, <&usb_qmp_dp_phy>;
@@ -111,6 +111,11 @@
 				qcom,descriptor-fifo-size = <0x800>;
 			};
 		};
+	};
+
+	dwc3_mem_region_0: dwc3_mem_region0 {
+		iommu-addresses = <&dwc0 0x0 0x90000000>,
+				  <&dwc0 0xf0000000 0x10000000>;
 	};
 
 	/* Primary USB port related High Speed PHY */
@@ -387,7 +392,7 @@
 			reg = <0xa800000 0xd93c>;
 			iommus = <&apps_smmu 0x20 0x0>;
 			qcom,iommu-dma = "atomic";
-			qcom,iommu-dma-addr-pool = <0x90000000 0x60000000>;
+			memory-region = <&dwc3_mem_region_1>;
 
 			interrupts = <GIC_SPI 138 IRQ_TYPE_LEVEL_HIGH>;
 			usb-phy = <&usb2_phy1>, <&usb_qmp_phy>;
@@ -402,6 +407,11 @@
 			dr_mode = "otg";
 			usb-role-switch;
 		};
+	};
+
+	dwc3_mem_region_1: dwc3_mem_region1 {
+		iommu-addresses = <&dwc1 0x0 0x90000000>,
+				  <&dwc1 0xf0000000 0x10000000>;
 	};
 
 	/* Primary USB port related High Speed PHY */
