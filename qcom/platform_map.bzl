@@ -1252,6 +1252,10 @@ _platform_map = {
             },
         ],
     },
+    "kona": {
+        "dtb_list": [],
+        "dtbo_list": [],
+    },
 }
 
 def _get_dtb_lists(target, dt_overlay_supported):
