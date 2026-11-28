@@ -1253,7 +1253,7 @@ _platform_map = {
         ],
     },
     "kona": {
-        "dtb_list": [],
+        "dtb_list": [{"name": "kona-v2.1.dtb"}],
         "dtbo_list": [],
     },
 }
