@@ -4087,6 +4087,8 @@
 
 #include "ipcc-test.dtsi"
 #include "kona-usb.dtsi"
+#include "display/display/kona-sde.dtsi"
+#include "display/display/kona-sde-pll.dtsi"
 #include "kona-regulators.dtsi"
 #include "kona-pmic-overlay.dtsi"
 #include "kona-thermal.dtsi"
