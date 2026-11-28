@@ -59,4 +59,10 @@
 			};
 		};
 	};
+
+	mdss_dp_pll: qcom,mdss_dp_pll@c011000 {
+		compatible = "qcom,mdss_dp_pll_7nm";
+		label = "dp";
+		#clock-cells = <1>;
+	};
 };
