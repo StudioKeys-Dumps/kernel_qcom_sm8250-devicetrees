@@ -22,6 +22,11 @@
 	 * Qup2 5: SE 19
 	 */
 
+	qup0_gpi_iommu_region: qup0_gpi_iommu_region {
+		iommu-addresses = <&gpi_dma0 0x0 0x100000>,
+				  <&gpi_dma0 0x200000 0xffe00000>;
+	};
+
 	/* GPI Instance */
 	gpi_dma0: qcom,gpi-dma@900000 {
 		#dma-cells = <5>;
@@ -46,8 +51,13 @@
 		qcom,ev-factor = <2>;
 		qcom,gpi-ee-offset = <0x1000>;
 		iommus = <&apps_smmu 0x5b6 0x0>;
-		qcom,iommu-dma-addr-pool = <0x100000 0x100000>;
+		memory-region = <&qup0_gpi_iommu_region>;
 		status = "ok";
+	};
+
+	qup1_gpi_iommu_region: qup1_gpi_iommu_region {
+		iommu-addresses = <&gpi_dma1 0x0 0x100000>,
+				  <&gpi_dma1 0x200000 0xffe00000>;
 	};
 
 	gpi_dma1: qcom,gpi-dma@a00000 {
@@ -70,8 +80,13 @@
 		qcom,ev-factor = <2>;
 		qcom,gpi-ee-offset = <0x6000>;
 		iommus = <&apps_smmu 0x56 0x0>;
-		qcom,iommu-dma-addr-pool = <0x100000 0x100000>;
+		memory-region = <&qup1_gpi_iommu_region>;
 		status = "ok";
+	};
+
+	qup2_gpi_iommu_region: qup2_gpi_iommu_region {
+		iommu-addresses = <&gpi_dma2 0x0 0x100000>,
+				  <&gpi_dma2 0x200000 0xffe00000>;
 	};
 
 	gpi_dma2: qcom,gpi-dma@800000 {
@@ -94,8 +109,12 @@
 		qcom,ev-factor = <2>;
 		qcom,gpi-ee-offset = <0x6000>;
 		iommus = <&apps_smmu 0x76 0x0>;
-		qcom,iommu-dma-addr-pool = <0x100000 0x100000>;
+		memory-region = <&qup2_gpi_iommu_region>;
 		status = "ok";
+	};
+
+	qup0_se_iommu_region: qup0_se_iommu_region {
+		iommu-addresses = <&qupv3_0 0x0 0x40000000>;
 	};
 
 	/* QUPv3_0  wrapper  instance : North QUP*/
@@ -108,7 +127,7 @@
 		clocks = <&gcc GCC_QUPV3_WRAP_0_M_AHB_CLK>,
 			<&gcc GCC_QUPV3_WRAP_0_S_AHB_CLK>;
 		iommus = <&apps_smmu 0x5a3 0x0>;
-		qcom,iommu-dma-addr-pool = <0x40000000 0xc0000000>;
+		memory-region = <&qup0_se_iommu_region>;
 		qcom,iommu-dma = "fastmap";
 		ranges;
 		status = "ok";
@@ -533,6 +552,10 @@
 		};
 	};
 
+	qup1_se_iommu_region: qup1_se_iommu_region {
+		iommu-addresses = <&qupv3_1 0x0 0x40000000>;
+	};
+
 	/* QUPv3_1  wrapper  instance : South_1 QUP */
 	qupv3_1: qcom,qupv3_1_geni_se@ac0000 {
 		compatible = "qcom,geni-se-qup";
@@ -543,7 +566,7 @@
 		clocks = <&gcc GCC_QUPV3_WRAP_1_M_AHB_CLK>,
 			<&gcc GCC_QUPV3_WRAP_1_S_AHB_CLK>;
 		iommus = <&apps_smmu 0x43 0x0>;
-		qcom,iommu-dma-addr-pool = <0x40000000 0xc0000000>;
+		memory-region = <&qup1_se_iommu_region>;
 		qcom,iommu-dma = "fastmap";
 		ranges;
 		status = "ok";
@@ -873,6 +896,10 @@
 		};
 	};
 
+	qup2_se_iommu_region: qup2_se_iommu_region {
+		iommu-addresses = <&qupv3_2 0x0 0x40000000>;
+	};
+
 	/* QUPv3_2  wrapper  instance : South_2 QUP */
 	qupv3_2: qcom,qupv3_2_geni_se@8c0000 {
 		compatible = "qcom,geni-se-qup";
@@ -883,7 +910,7 @@
 		clocks = <&gcc GCC_QUPV3_WRAP_2_M_AHB_CLK>,
 			<&gcc GCC_QUPV3_WRAP_2_S_AHB_CLK>;
 		iommus = <&apps_smmu 0x63 0x0>;
-		qcom,iommu-dma-addr-pool = <0x40000000 0xc0000000>;
+		memory-region = <&qup2_se_iommu_region>;
 		qcom,iommu-dma = "fastmap";
 		ranges;
 		status = "ok";
