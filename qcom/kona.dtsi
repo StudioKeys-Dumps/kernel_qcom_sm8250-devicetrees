@@ -44,6 +44,10 @@
 		mmc1 = &sdhc_2; /* SDC2 SD card slot */
 		usb0 = &dwc0; /*usb0 child node*/
 		usb1 = &dwc1; /*usb1 child node*/
+		/* the audio machine driver names the amplifiers by their bus */
+		i2c0 = &qupv3_se1_i2c;
+		i2c2 = &qupv3_se3_i2c;
+		i2c3 = &qupv3_se15_i2c;
 	};
 
 	cpus {
