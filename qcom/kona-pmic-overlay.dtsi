@@ -14,14 +14,14 @@
 	interrupt-controller;
 	#interrupt-cells = <4>;
 
-	qcom,pmxprairie@8 {
+	pmx55: qcom,pmxprairie@8 {
 		compatible = "qcom,spmi-pmic";
 		reg = <0x8 SPMI_USID>;
 		#address-cells = <2>;
 		#size-cells = <0>;
 		status = "disabled";
 
-		qcom,power-on@800 {
+		pmx55_pon: qcom,power-on@800 {
 			compatible = "qcom,qpnp-power-on";
 			reg = <0x800 0x100>;
 			qcom,modem-reset;
