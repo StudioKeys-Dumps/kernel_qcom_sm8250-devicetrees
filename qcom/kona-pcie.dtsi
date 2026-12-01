@@ -88,7 +88,7 @@
 				"pcie_tbu_clk", "pcie_phy_refgen_clk",
 				"pcie_ddrss_sf_tbu_clk","pcie_pipe_clk_mux",
 				"pcie_pipe_clk_ext_src";
-		clock-frequency = <0>, <0>, <19200000>, <0>, <0>, <0>,
+		qcom,pcie-clock-frequency = <0>, <0>, <19200000>, <0>, <0>, <0>,
 					<0>, <0>, <0>, <0>, <100000000>, <0>, <0>;
 		clock-suppressible = <0>, <0>, <0>, <0>, <0>, <0>, <1>, <0>,
 					<1>, <1>, <1>, <0>, <0>;
@@ -361,7 +361,7 @@
 				"pcie_tbu_clk", "pcie_phy_refgen_clk",
 				"pcie_ddrss_sf_tbu_clk", "pcie_pipe_clk_mux",
 				"pcie_pipe_clk_ext_src";
-		clock-frequency = <0>, <0>, <19200000>, <0>, <0>, <0>,
+		qcom,pcie-clock-frequency = <0>, <0>, <19200000>, <0>, <0>, <0>,
 					<0>, <0>, <0>, <0>, <100000000>, <0>, <0>;
 		clock-suppressible = <0>, <0>, <0>, <0>, <0>, <0>, <1>, <0>,
 					<0>, <0>, <0>, <0>, <0>;
@@ -667,7 +667,7 @@
 				"pcie_tbu_clk", "pcie_phy_refgen_clk",
 				"pcie_ddrss_sf_tbu_clk", "pcie_pipe_clk_mux",
 				"pcie_pipe_clk_ext_src";
-		clock-frequency = <0>, <0>, <19200000>, <0>, <0>, <0>,
+		qcom,pcie-clock-frequency = <0>, <0>, <19200000>, <0>, <0>, <0>,
 					<0>, <0>, <0>, <0>, <100000000>, <0>, <0>;
 		clock-suppressible = <0>, <0>, <0>, <0>, <0>, <0>, <1>, <0>,
 					<0>, <0>, <0>, <0>, <0>;
