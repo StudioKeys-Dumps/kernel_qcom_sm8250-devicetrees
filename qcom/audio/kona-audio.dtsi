@@ -67,6 +67,12 @@
 	};
 };
 
+&aliases {
+	swr0 = &swr0;
+	swr1 = &swr1;
+	swr2 = &swr2;
+};
+
 &q6core {
 	kona_snd: sound {
 		compatible = "qcom,kona-asoc-snd";
