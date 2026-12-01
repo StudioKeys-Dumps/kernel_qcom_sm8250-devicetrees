@@ -14,6 +14,7 @@
 			<0x60100000 0x100000>;
 		reg-names = "parf", "phy", "dm_core", "elbi", "iatu", "conf";
 		bus-range = <0x0 0x1>;
+		qcom,pcie-no-cfg-shift;
 
 		cell-index = <0>;
 		linux,pci-domain = <0>;
@@ -292,6 +293,7 @@
 			<0x40100000 0x100000>;
 		reg-names = "parf", "phy", "dm_core", "elbi", "iatu", "conf";
 		bus-range = <0x0 0x1>;
+		qcom,pcie-no-cfg-shift;
 
 		cell-index = <1>;
 		linux,pci-domain = <1>;
@@ -601,6 +603,7 @@
 			<0x64100000 0x100000>;
 		reg-names = "parf", "phy", "dm_core", "elbi", "iatu", "conf";
 		bus-range = <0x0 0x1>;
+		qcom,pcie-no-cfg-shift;
 
 		cell-index = <2>;
 		linux,pci-domain = <2>;
