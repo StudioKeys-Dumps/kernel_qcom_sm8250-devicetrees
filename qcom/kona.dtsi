@@ -826,6 +826,7 @@
 				 <&apps_smmu 0x59D 0>,
 				 <&apps_smmu 0x59E 0>;
 			qcom,iommu-vmid = <0x9>; /* VMID_CP_BITSTREAM */
+			qcom,iommu-faults = "non-fatal", "HUPCF";
 			qcom,secure-context-bank;
 		};
 	};
