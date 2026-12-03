@@ -4152,6 +4152,7 @@
 #include "kona-dma-heaps.dtsi"
 #include "kona-qupv3.dtsi"
 #include "audio/kona-audio.dtsi"
+#include "video/kona-vidc.dtsi"
 #include "kona-pcie.dtsi"
 #include "kona-smp2p.dtsi"
 #include "msm-rdbg.dtsi"
