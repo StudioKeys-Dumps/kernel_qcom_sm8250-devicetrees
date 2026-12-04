@@ -10,7 +10,8 @@ endif
 
 ifeq ($(CONFIG_ARCH_KONA),y)
 DTC_INCLUDE += \
-	$(srctree)/../vendor/qcom/sm8250-modules/qcom/opensource/audio-kernel-legacy/include
+	$(srctree)/../vendor/qcom/sm8250-modules/qcom/opensource/audio-kernel-legacy/include \
+	$(srctree)/../vendor/qcom/sm8250-modules/qcom/opensource/camera-kernel-legacy/include
 endif
 
 ifneq "$(wildcard $(vendor)/qcom)" ""
