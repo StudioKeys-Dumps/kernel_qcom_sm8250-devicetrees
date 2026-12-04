@@ -153,6 +153,15 @@
 &pm8150b_fg {
 	nvmem-names = "fg_sdam";
 	nvmem = <&pm8150_sdam_2>;
+	#io-channel-cells = <1>;
+};
+
+&flash_led {
+	qcom,use-smb-battery-interface;
+	io-channels = <&pm8150b_fg PSY_IIO_RESISTANCE>,
+		      <&pm8150b_fg PSY_IIO_VOLTAGE_OCV>;
+	io-channel-names = "rbatt",
+			   "voltage_ocv";
 };
 
 &pm8150b_charger {

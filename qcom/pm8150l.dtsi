@@ -1,5 +1,6 @@
 #include <dt-bindings/spmi/spmi.h>
 #include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/leds/common.h>
 #include <dt-bindings/iio/qcom,spmi-vadc.h>
 
 &spmi_bus {
@@ -196,129 +197,28 @@
 			};
 		};
 
-		flash_led: qcom,leds@d300 {
-			compatible = "qcom,qpnp-flash-led-v2";
-			status = "okay";
-			reg = <0xd300 0x100>;
-			label = "flash";
-			interrupts = <0x5 0xd3 0x0 IRQ_TYPE_EDGE_RISING>,
-				     <0x5 0xd3 0x3 IRQ_TYPE_EDGE_RISING>,
-				     <0x5 0xd3 0x4 IRQ_TYPE_EDGE_RISING>;
-			interrupt-names = "led-fault-irq",
-					  "all-ramp-down-done-irq",
-					  "all-ramp-up-done-irq";
-			qcom,hdrm-auto-mode;
-			qcom,short-circuit-det;
-			qcom,open-circuit-det;
-			qcom,vph-droop-det;
-			qcom,thermal-derate-en;
-			qcom,thermal-derate-current = <200 500 1000>;
-			qcom,isc-delay = <192>;
-			qcom,pmic-revid = <&pm8150l_revid>;
+		flash_led: led-controller@d300 {
+			compatible = "qcom,pm8150l-flash-led", "qcom,spmi-flash-led";
+			reg = <0xd300>;
 
-			pm8150l_flash0: qcom,flash_0 {
-				label = "flash";
-				qcom,led-name = "led:flash_0";
-				qcom,max-current = <1500>;
-				qcom,default-led-trigger = "flash0_trigger";
-				qcom,id = <0>;
-				qcom,current-ma = <1000>;
-				qcom,duration-ms = <1280>;
-				qcom,ires-ua = <12500>;
-				qcom,hdrm-voltage-mv = <325>;
-				qcom,hdrm-vol-hi-lo-win-mv = <100>;
+			pm8150l_flash_led0: led-0 {
+				function = LED_FUNCTION_FLASH;
+				color = <LED_COLOR_ID_WHITE>;
+				led-sources = <1>;
+				led-max-microamp = <500000>;
+				flash-max-microamp = <1500000>;
+				flash-max-timeout-us = <1280000>;
+				function-enumerator = <0>;
 			};
 
-			pm8150l_flash1: qcom,flash_1 {
-				label = "flash";
-				qcom,led-name = "led:flash_1";
-				qcom,max-current = <1500>;
-				qcom,default-led-trigger = "flash1_trigger";
-				qcom,id = <1>;
-				qcom,current-ma = <1000>;
-				qcom,duration-ms = <1280>;
-				qcom,ires-ua = <12500>;
-				qcom,hdrm-voltage-mv = <325>;
-				qcom,hdrm-vol-hi-lo-win-mv = <100>;
-			};
-
-			pm8150l_flash2: qcom,flash_2 {
-				label = "flash";
-				qcom,led-name = "led:flash_2";
-				qcom,max-current = <750>;
-				qcom,default-led-trigger = "flash2_trigger";
-				qcom,id = <2>;
-				qcom,current-ma = <500>;
-				qcom,duration-ms = <1280>;
-				qcom,ires-ua = <12500>;
-				qcom,hdrm-voltage-mv = <325>;
-				qcom,hdrm-vol-hi-lo-win-mv = <100>;
-				status = "disabled";
-			};
-
-			pm8150l_torch0: qcom,torch_0 {
-				label = "torch";
-				qcom,led-name = "led:torch_0";
-				qcom,max-current = <500>;
-				qcom,default-led-trigger = "torch0_trigger";
-				qcom,id = <0>;
-				qcom,current-ma = <300>;
-				qcom,ires-ua = <12500>;
-				qcom,hdrm-voltage-mv = <325>;
-				qcom,hdrm-vol-hi-lo-win-mv = <100>;
-			};
-
-			pm8150l_torch1: qcom,torch_1 {
-				label = "torch";
-				qcom,led-name = "led:torch_1";
-				qcom,max-current = <500>;
-				qcom,default-led-trigger = "torch1_trigger";
-				qcom,id = <1>;
-				qcom,current-ma = <300>;
-				qcom,ires-ua = <12500>;
-				qcom,hdrm-voltage-mv = <325>;
-				qcom,hdrm-vol-hi-lo-win-mv = <100>;
-			};
-
-			pm8150l_torch2: qcom,torch_2 {
-				label = "torch";
-				qcom,led-name = "led:torch_2";
-				qcom,max-current = <500>;
-				qcom,default-led-trigger = "torch2_trigger";
-				qcom,id = <2>;
-				qcom,current-ma = <300>;
-				qcom,ires-ua = <12500>;
-				qcom,hdrm-voltage-mv = <325>;
-				qcom,hdrm-vol-hi-lo-win-mv = <100>;
-				status = "disabled";
-			};
-
-			pm8150l_switch0: qcom,led_switch_0 {
-				label = "switch";
-				qcom,led-name = "led:switch_0";
-				qcom,led-mask = <1>; /* Channel 1 */
-				qcom,default-led-trigger = "switch0_trigger";
-			};
-
-			pm8150l_switch1: qcom,led_switch_1 {
-				label = "switch";
-				qcom,led-name = "led:switch_1";
-				qcom,led-mask = <2>; /* Channel 2 */
-				qcom,default-led-trigger = "switch1_trigger";
-			};
-
-			pm8150l_switch2: qcom,led_switch_2 {
-				label = "switch";
-				qcom,led-name = "led:switch_2";
-				qcom,led-mask = <3>; /* Channels 1 and 2 */
-				qcom,default-led-trigger = "switch2_trigger";
-			};
-
-			pm8150l_switch3: qcom,led_switch_3 {
-				label = "switch";
-				qcom,led-name = "led:switch_3";
-				qcom,led-mask = <4>; /* Channel 3 */
-				qcom,default-led-trigger = "switch3_trigger";
+			pm8150l_flash_led1: led-1 {
+				function = LED_FUNCTION_FLASH;
+				color = <LED_COLOR_ID_WHITE>;
+				led-sources = <2>;
+				led-max-microamp = <500000>;
+				flash-max-microamp = <1500000>;
+				flash-max-timeout-us = <1280000>;
+				function-enumerator = <1>;
 			};
 		};
 
