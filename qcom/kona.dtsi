@@ -4192,6 +4192,7 @@
 #include "kona-qupv3.dtsi"
 #include "audio/kona-audio.dtsi"
 #include "video/kona-vidc.dtsi"
+#include "video/kona-cvp.dtsi"
 #include "camera-legacy/kona-camera.dtsi"
 #include "kona-pcie.dtsi"
 #include "kona-smp2p.dtsi"
