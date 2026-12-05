@@ -369,31 +369,31 @@
 };
 
 &thermal_zones {
-	cpu-1-2 {
+	cpu-1-2-usr {
 		cooling-maps {
 			/delete-node/ cpu12_cdev;
 		};
 	};
 
-	cpu-1-3 {
+	cpu-1-3-usr {
 		cooling-maps {
 			/delete-node/ cpu13_cdev;
 		};
 	};
 
-	cpu-1-6 {
+	cpu-1-6-usr {
 		cooling-maps {
 			/delete-node/ cpu16_cdev;
 		};
 	};
 
-	cpu-1-7 {
+	cpu-1-7-usr {
 		cooling-maps {
 			/delete-node/ cpu17_cdev;
 		};
 	};
 
-	ddr {
+	ddr-usr {
 		cooling-maps {
 			/delete-node/ cpu_cdev7;
 		};
