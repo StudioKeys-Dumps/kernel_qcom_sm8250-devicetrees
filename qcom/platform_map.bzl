@@ -1254,7 +1254,7 @@ _platform_map = {
     },
     "kona": {
         "dtb_list": [{"name": "kona-v2.1.dtb"}],
-        "dtbo_list": [],
+        "dtbo_list": [{"name": "pipa-sm8250-overlay.dtbo"}],
     },
 }
 

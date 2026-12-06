@@ -415,7 +415,7 @@ lahaina-overlays-dtb-$(CONFIG_ARCH_LAHAINA) += $(NOAPQ_LAHAINA_BOARDS) $(LAHAINA
 
 dtb-y += $(lahaina-dtb-y) $(lahaina-overlays-dtb-y)
 
-kona-dtb-$(CONFIG_ARCH_KONA) += kona-v2.1.dtb
+kona-dtb-$(CONFIG_ARCH_KONA) += kona-v2.1.dtb pipa-sm8250-overlay.dtbo
 dtb-y += $(kona-dtb-y)
 
 MONACO_BASE_DTB += monaco.dtb monacop.dtb
