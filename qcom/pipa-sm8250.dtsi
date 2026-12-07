@@ -450,6 +450,7 @@
 		spi-max-frequency = <9600000>;	//4800000,9600000,15000000,19200000
 		//novatek,reset-gpio = <&msm_gpio 102 0x00>;
 		novatek,irq-gpio = <&tlmm 39 0x2001>;
+		vddio-supply = <&L14A>;
 
 		pinctrl-0 = <&ts_cs_active>;
 		pinctrl-1 = <&ts_cs_suspend>;
