@@ -3229,7 +3229,8 @@
 
 /*
  * The backlight is a KTZ8866, a raw backlight device the panels use as their
- * "wled". Its 11 bit range covers the 4095 brightness levels of the panels.
+ * "wled". It maps their 4095 brightness levels to its exponential 11 bit
+ * range, the upper half of them being the high brightness mode.
  */
 &dsi_m82_42_02_0b_dual_dphy_video {
 	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_m82>;
@@ -3238,7 +3239,7 @@
 	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_wled";
 	qcom,mdss-dsi-bl-min-level = <2>;
-	qcom,mdss-dsi-bl-max-level = <2047>;
+	qcom,mdss-dsi-bl-max-level = <4095>;
 	qcom,mdss-brightness-max-level = <4095>;
 	qcom,mdss-brightness-init-level = <307>;
 	qcom,platform-te-gpio = <&tlmm 66 0>;
@@ -3271,7 +3272,7 @@
 	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_wled";
 	qcom,mdss-dsi-bl-min-level = <2>;
-	qcom,mdss-dsi-bl-max-level = <2047>;
+	qcom,mdss-dsi-bl-max-level = <4095>;
 	qcom,mdss-brightness-max-level = <4095>;
 	qcom,mdss-brightness-init-level = <307>;
 	qcom,platform-te-gpio = <&tlmm 66 0>;
@@ -3305,6 +3306,8 @@
 		reg = <0x11>;
 		enable-gpios = <&tlmm 139 GPIO_ACTIVE_HIGH>;
 		current-num-sinks = <5>;
+		default-brightness = <307>;
+		xiaomi,hbm-remap;
 	};
 };
 
