@@ -798,6 +798,8 @@
 		qcom,smmu-s1-enable;
 		interconnect-names = "data_path";
 		interconnects = <&aggre2_noc MASTER_CRYPTO &mc_virt SLAVE_EBI1>;
+		qcom,icc_avg_bw = <393600>;
+		qcom,icc_peak_bw = <393600>;
 		qcom,no-clock-support;
 		iommus = <&apps_smmu 0x0586 0x0011>,
 			 <&apps_smmu 0x0596 0x0011>;
