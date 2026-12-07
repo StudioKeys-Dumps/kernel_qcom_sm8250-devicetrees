@@ -253,80 +253,28 @@
 			};
 		};
 
-		pm8150l_lpg: qcom,pwms@b100 {
-			status = "okay";
-			compatible = "qcom,pwm-lpg";
-			reg = <0xb100 0x300>, <0xb000 0x100>;
-			reg-names = "lpg-base", "lut-base";
+		pm8150l_lpg: pwm {
+			compatible = "qcom,pm8150l-lpg";
+			#address-cells = <1>;
+			#size-cells = <0>;
 			#pwm-cells = <2>;
-			qcom,num-lpg-channels = <3>;
-			qcom,lut-patterns = <0 10 20 30 40 50 60 70 80 90 100
-						90 80 70 60 50 40 30 20 10 0>;
-			lpg1 {
-				qcom,lpg-chan-id = <1>;
-				qcom,ramp-step-ms = <100>;
-				qcom,ramp-pause-hi-count = <2>;
-				qcom,ramp-pause-lo-count = <2>;
-				qcom,ramp-low-index = <0>;
-				qcom,ramp-high-index = <20>;
-				qcom,ramp-from-low-to-high;
-				qcom,ramp-pattern-repeat;
-			};
 
-			lpg2 {
-				qcom,lpg-chan-id = <2>;
-				qcom,ramp-step-ms = <100>;
-				qcom,ramp-pause-hi-count = <2>;
-				qcom,ramp-pause-lo-count = <2>;
-				qcom,ramp-low-index = <0>;
-				qcom,ramp-high-index = <20>;
-				qcom,ramp-from-low-to-high;
-				qcom,ramp-pattern-repeat;
-			};
-
-			lpg3 {
-				qcom,lpg-chan-id = <3>;
-				qcom,ramp-step-ms = <100>;
-				qcom,ramp-pause-hi-count = <2>;
-				qcom,ramp-pause-lo-count = <2>;
-				qcom,ramp-low-index = <0>;
-				qcom,ramp-high-index = <20>;
-				qcom,ramp-from-low-to-high;
-				qcom,ramp-pattern-repeat;
-			};
-		};
-
-		pm8150l_pwm: qcom,pwms@bc00 {
-			compatible = "qcom,pwm-lpg";
-			reg = <0xbc00 0x200>;
-			reg-names = "lpg-base";
-			#pwm-cells = <2>;
-			qcom,num-lpg-channels = <2>;
-		};
-
-		pm8150l_rgb_led: qcom,leds@d000 {
-			status = "okay";
-			compatible = "qcom,tri-led";
-			reg = <0xd000 0x100>;
-			red {
+			led@1 {
+				reg = <1>;
+				color = <LED_COLOR_ID_RED>;
 				label = "red";
-				pwms = <&pm8150l_lpg 0 1000000>;
-				led-sources = <0>;
-				linux,default-trigger = "timer";
 			};
 
-			green {
+			led@2 {
+				reg = <2>;
+				color = <LED_COLOR_ID_GREEN>;
 				label = "green";
-				pwms = <&pm8150l_lpg 1 1000000>;
-				led-sources = <1>;
-				linux,default-trigger = "timer";
 			};
 
-			blue {
+			led@3 {
+				reg = <3>;
+				color = <LED_COLOR_ID_BLUE>;
 				label = "blue";
-				pwms = <&pm8150l_lpg 2 1000000>;
-				led-sources = <2>;
-				linux,default-trigger = "timer";
 			};
 		};
 
