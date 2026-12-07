@@ -2,6 +2,7 @@
 	mdss_dsi0_pll: qcom,mdss_dsi_pll@ae94900 {
 		compatible = "qcom,mdss_dsi_pll_7nm_v4_1";
 		label = "MDSS DSI 0 PLL";
+		status = "disabled";
 		cell-index = <0>;
 		#clock-cells = <1>;
 		reg = <0xae94900 0x260>,
@@ -33,6 +34,7 @@
 	mdss_dsi1_pll: qcom,mdss_dsi_pll@ae96900 {
 		compatible = "qcom,mdss_dsi_pll_7nm_v4_1";
 		label = "MDSS DSI 1 PLL";
+		status = "disabled";
 		cell-index = <1>;
 		#clock-cells = <1>;
 		reg = <0xae96900 0x260>,
