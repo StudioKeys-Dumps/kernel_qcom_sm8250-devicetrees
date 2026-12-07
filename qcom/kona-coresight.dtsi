@@ -560,6 +560,7 @@
 
 	funnel_gpu: funnel@6902000 {
 		compatible = "arm,primecell";
+		status = "disabled";
 		arm,primecell-periphid = <0x000bb908>;
 
 		reg = <0x6902000 0x1000>;
@@ -600,6 +601,7 @@
 
 	tpdm_gpu: tpdm@6900000 {
 		compatible = "arm,primecell";
+		status = "disabled";
 		arm,primecell-periphid = <0x0003b968>;
 		reg = <0x6900000 0x1000>;
 		reg-names = "tpdm-base";
