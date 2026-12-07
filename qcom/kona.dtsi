@@ -1852,6 +1852,7 @@
 
 	ufs_ice: ufsice@1d90000 {
 		compatible = "qcom,ice";
+		status = "disabled";
 		reg = <0x1d90000 0x8000>;
 		qcom,enable-ice-clk;
 		clock-names = "ufs_core_clk", "bus_clk",
