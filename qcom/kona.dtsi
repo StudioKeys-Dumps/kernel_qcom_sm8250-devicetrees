@@ -2155,10 +2155,6 @@
 		qcom,vmid = <3>;
 	};
 
-	qcom,mem-buf-msgq {
-		compatible = "qcom,mem-buf-msgq";
-	};
-
 	qcom,msm-imem@146bf000 {
 		compatible = "qcom,msm-imem";
 		reg = <0x146bf000 0x1000>;
