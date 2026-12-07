@@ -8,7 +8,7 @@
 	interrupt-controller;
 	#interrupt-cells = <4>;
 
-	qcom,pm8009@a {
+	pm8009_a: qcom,pm8009@a {
 		status = "okay";
 		compatible ="qcom,spmi-pmic";
 		reg = <0xa SPMI_USID>;
@@ -41,7 +41,7 @@
 		};
 	};
 
-	qcom,pm8009@b {
+	pm8009_b: qcom,pm8009@b {
 		status = "okay";
 		compatible = "qcom,spmi-pmic";
 		reg = <0xb SPMI_USID>;
