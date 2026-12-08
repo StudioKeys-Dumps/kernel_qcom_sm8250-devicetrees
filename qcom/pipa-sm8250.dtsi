@@ -384,6 +384,20 @@
 	status = "disabled";
 };
 
+/* Nothing is connected to PCIe 1. Its wake GPIO supplies the front camera. */
+&pcie1 {
+	status = "disabled";
+};
+
+&pcie1_msi {
+	status = "disabled";
+};
+
+/* The kona base also reserves GPIO 31, which supplies the rear camera. */
+&tlmm {
+	qcom,gpios-reserved = <28 29 30 40 41 42 43>;
+};
+
 /*
  * Touchscreen: a Novatek NT36532 in host download mode on QUP SE4 SPI, as on
  * the 4.19 pipa kernel. Its chip select is switched through the pinctrl states
