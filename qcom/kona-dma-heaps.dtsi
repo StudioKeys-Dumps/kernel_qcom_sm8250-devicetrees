@@ -35,6 +35,13 @@
 			memory-region = <&qseecom_mem>;
 		};
 
+		qcom,qseecom_uncached {
+			qcom,dma-heap-name = "qcom,qseecom-uncached";
+			qcom,dma-heap-type = <HEAP_TYPE_CMA>;
+			qcom,uncached-heap;
+			memory-region = <&qseecom_mem>;
+		};
+
 		qcom,qseecom_ta {
 			qcom,dma-heap-name = "qcom,qseecom-ta";
 			qcom,dma-heap-type = <HEAP_TYPE_CMA>;
