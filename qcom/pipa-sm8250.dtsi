@@ -3078,6 +3078,7 @@
 			qcom,supply-enable-load = <300000>;
 			qcom,supply-disable-load = <0>;
 			qcom,supply-post-off-sleep = <2>;
+			xiaomi,supply-gesture-off;
 		};
 
 		qcom,panel-supply-entry@2 {
@@ -3088,6 +3089,7 @@
 			qcom,supply-enable-load = <300000>;
 			qcom,supply-disable-load = <0>;
 			qcom,supply-post-on-sleep = <2>;
+			xiaomi,supply-gesture-off;
 		};
 
 		qcom,panel-supply-entry@3 {
