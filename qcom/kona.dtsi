@@ -4224,6 +4224,7 @@
 #include "camera-legacy/kona-camera.dtsi"
 #include "kona-pcie.dtsi"
 #include "kona-smp2p.dtsi"
+#include "data/kona-ipa.dtsi"
 #include "msm-rdbg.dtsi"
 #include "kona-thermal.dtsi"
 #include "kona-coresight.dtsi"
