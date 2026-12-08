@@ -3225,6 +3225,11 @@
 	};
 };
 
+/* There is no modem */
+&ipa_hw {
+	status = "disabled";
+};
+
 /* DisplayPort needs the USB Type-C alternate mode, not wired up yet */
 &sde_dp {
 	status = "disabled";
