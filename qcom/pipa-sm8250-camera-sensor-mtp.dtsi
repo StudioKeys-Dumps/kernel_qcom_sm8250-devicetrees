@@ -1,45 +1,40 @@
+#include <dt-bindings/clock/qcom,camcc-sm8250.h>
+
 #include "pipa-sm8250-camera-board.dtsi"
 
-&pm8150l_flash0 {
-	qcom,max-current = <500>;
-};
-&pm8150l_torch0 {
-	qcom,max-current = <300>;
+&pm8150l_flash_led0 {
+	led-max-microamp = <300000>;
+	flash-max-microamp = <500000>;
 };
 
 &soc {
 	led_flash_wide: qcom,camera-flash@0 {
 		cell-index = <0>;
 		compatible = "qcom,camera-flash";
-		flash-source = <&pm8150l_flash0>;
-		torch-source = <&pm8150l_torch0>;
-		switch-source = <&pm8150l_switch0>;
+		leds = <&pm8150l_flash_led0>;
 		status = "ok";
 	};
 
-    camera_wide_vana_ldo: gpio-regulator@0 {
-        compatible = "regulator-fixed";
-        reg = <0x00 0x00>;
-        regulator-name = "camera_wide_vana_ldo";
-        regulator-min-microvolt = <2800000>;
-        regulator-max-microvolt = <2800000>;
-        regulator-enable-ramp-delay = <135>;
-        enable-active-high;
-        gpio = <&tlmm 31 0>;
-        vin-supply = <&BOB>;
-    };
-    camera_front_vana_ldo: gpio-regulator@1 {
-        compatible = "regulator-fixed";
-        reg = <0x01 0x00>;
-        regulator-name = "camera_front_vana_ldo";
-        regulator-min-microvolt = <2800000>;
-        regulator-max-microvolt = <2800000>;
-        regulator-enable-ramp-delay = <135>;
-        enable-active-high;
-        gpio = <&tlmm 84 0>;
- 		vin-supply = <&BOB>;
-    };
-
+	camera_wide_vana_ldo: regulator-camera-wide-vana {
+		compatible = "regulator-fixed";
+		regulator-name = "camera_wide_vana_ldo";
+		regulator-min-microvolt = <2800000>;
+		regulator-max-microvolt = <2800000>;
+		regulator-enable-ramp-delay = <135>;
+		enable-active-high;
+		gpio = <&tlmm 31 0>;
+		vin-supply = <&BOB>;
+	};
+	camera_front_vana_ldo: regulator-camera-front-vana {
+		compatible = "regulator-fixed";
+		regulator-name = "camera_front_vana_ldo";
+		regulator-min-microvolt = <2800000>;
+		regulator-max-microvolt = <2800000>;
+		regulator-enable-ramp-delay = <135>;
+		enable-active-high;
+		gpio = <&tlmm 84 0>;
+		vin-supply = <&BOB>;
+	};
 };
 
 &cam_cci0 {
@@ -111,7 +106,7 @@
 		cci-master = <0>;
 		status = "ok";
 		use-shared-clk;
-		clocks = <&clock_camcc CAM_CC_MCLK0_CLK>;
+		clocks = <&camcc CAM_CC_MCLK0_CLK>;
 		clock-names = "cam_clk";
 		clock-cntl-level = "turbo";
 		clock-rates = <19200000>;
@@ -167,7 +162,7 @@
 		sensor-mode = <0>;
 		cci-master = <1>;
 		status = "ok";
-		clocks = <&clock_camcc CAM_CC_MCLK3_CLK>;
+		clocks = <&camcc CAM_CC_MCLK3_CLK>;
 		clock-names = "cam_clk";
 		clock-cntl-level = "turbo";
 		clock-rates = <19200000>;
