@@ -20,6 +20,7 @@
 #include "dsi-panel-m82-42-02-0b-video.dtsi"
 #include "dsi-panel-m82-36-02-0a-video.dtsi"
 #include "audio/pipa-audio-overlay.dtsi"
+#include "pipa-sm8250-camera-sensor-mtp.dtsi"
 
 /*
  * pipa is an A/B device with its recovery in the boot image, so there is
