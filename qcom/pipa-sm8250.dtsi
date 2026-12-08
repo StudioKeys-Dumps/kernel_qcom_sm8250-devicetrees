@@ -3173,6 +3173,10 @@
 	};
 };
 
+&ipa_hw {
+	status = "disabled";
+};
+
 &sde_dp {
 	status = "disabled";
 };
