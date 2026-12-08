@@ -299,6 +299,7 @@
 		compatible = "qcom,dp-display";
 
 		usb-phy = <&usb_qmp_dp_phy>;
+		usb-controller = <&usb0>;
 
 		vdda-1p2-supply = <&pm8150_l9>;
 		vdda-0p9-supply = <&pm8150_l18>;
