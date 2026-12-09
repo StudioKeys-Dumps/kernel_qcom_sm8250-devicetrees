@@ -1635,8 +1635,7 @@
 			ddrqos_dcvs_sp: sp {
 				compatible = "qcom,dcvs-path";
 				qcom,dcvs-path-type = <0>;
-				interconnects = <&mc_virt MASTER_LLCC
-						 &mc_virt SLAVE_EBI1>;
+				qcom,qmp = <&aoss_qmp>;
 			};
 		};
 	};
@@ -1787,8 +1786,8 @@
 				qcom,cpulist = <&CPU4 &CPU5 &CPU6 &CPU7>;
 				qcom,sampling-enabled;
 				qcom,cpufreq-memfreq-tbl =
-					<  300000 1 >,
-					< 3000000 2 >;
+					<  300000 0 >,
+					< 3000000 1 >;
 			};
 		};
 	};
