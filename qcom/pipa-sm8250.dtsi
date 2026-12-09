@@ -126,6 +126,20 @@
 		qcom,batt-id-range-pct = <15>;
 		#include "fg-gen4-batterydata-pipa-sunwoda-8840mah.dtsi"
 	};
+
+	xiaomi_touch {
+		compatible = "xiaomi-touch";
+		status = "ok";
+		touch,name = "xiaomi-touch";
+	};
+};
+
+&L10C {
+	regulator-boot-on;
+	regulator-always-on;
+	regulator-min-microvolt = <2700000>;
+	regulator-max-microvolt = <3544000>;
+	qcom,init-voltage = <3300000>;
 };
 
 &pm8150b_vadc {
@@ -3468,6 +3482,186 @@
 			input-enable;
 		};
 	};
+
+	hall_intr3_active: hall_intr3_active {
+		mux {
+			pins = "gpio136";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio136";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+
+	hall_intr3_suspend: hall_intr3_suspend {
+		mux {
+			pins = "gpio136";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio136";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+
+	hall_intr4_active: hall_intr4_active {
+		mux {
+			pins = "gpio138";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio138";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+
+	hall_intr4_suspend: hall_intr4_suspend {
+		mux {
+			pins = "gpio138";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio138";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+
+	idt_int_active: idt_int_active {
+		mux {
+			pins = "gpio113";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio113";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+
+	idt_int_suspend: idt_int_suspend {
+		mux {
+			pins = "gpio113";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio113";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+
+	txon_enable_active: txon_enable_active {
+		mux {
+			pins = "gpio47";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio47";
+			drive-strength = <16>;
+			bias-pull-down;
+			output-low;
+		};
+	};
+
+	txon_enable_suspend: txon_enable_suspend {
+		mux {
+			pins = "gpio47";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio47";
+			drive-strength = <16>;
+			bias-pull-down;
+			output-low;
+		};
+	};
+
+	power_good_active: power_good_active {
+		mux {
+			pins = "gpio145";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio145";
+			drive-strength = <2>;
+			bias-pull-down;
+			input-enable;
+		};
+	};
+
+	power_good_suspend: power_good_suspend {
+		mux {
+			pins = "gpio145";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio145";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+
+	reverse_booset_enable_active: reverse_booset_enable_active {
+		mux {
+			pins = "gpio22";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio22";
+			drive-strength = <16>;
+			bias-pull-down;
+			output-low;
+		};
+	};
+
+	reverse_booset_enable_suspend: reverse_booset_enable_suspend {
+		mux {
+			pins = "gpio22";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio22";
+			drive-strength = <16>;
+			bias-pull-down;
+			output-low;
+		};
+	};
+
+	xiaomi_keyboard_sleep_default: xiaomi_keyboard_sleep_default {
+		mux {
+			pins = "gpio155";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio155";
+			drive-strength = <2>;
+			bias-pull-down;
+		};
+	};
+
+	xiaomi_keyboard_default: xiaomi_keyboard_default {
+		mux {
+			pins = "gpio46", "gpio141", "gpio127";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio46", "gpio141", "gpio127";
+			drive-strength = <2>;
+			bias-disable;
+		};
+	};
 };
 
 &fsa4480 {
@@ -3572,5 +3766,45 @@
 		aw-cali-mode = "all";
 		sound-channel = <2>; /*0:pri_l 1:pri_r 2:sec_l 3:sec_r*/
 		status = "ok";
+	};
+};
+
+&qupv3_se2_i2c {
+	status = "ok";
+
+	nanosic@4c {
+		compatible = "nanosic,803";
+		reg = <0x4c>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&xiaomi_keyboard_sleep_default
+			     &xiaomi_keyboard_default>;
+		panel = <&dsi_m82_42_02_0b_dual_dphy_video
+			 &dsi_m82_36_02_0a_dual_dphy_video>;
+		irq_pin = <&tlmm 100 0x6001>; /* IRQF_ONESHOT | IRQF_TRIGGER_RISING | IRQF_NO_SUSPEND */
+		reset_pin = <&tlmm 141 0x00>;
+		status_pin = <&tlmm 46 0x00>;
+		vdd_pin = <&tlmm 127 0x00>;
+		sleep_pin = <&tlmm 155 0x00>;
+		hall_n_pin = <&tlmm 110 0x00>;
+		hall_s_pin = <&tlmm 121 0x00>;
+	};
+};
+
+&qupv3_se8_i2c {
+	status = "ok";
+
+	nuvolta_1665: nuvolta_1665@41 {
+		compatible = "nuvolta,rx1665";
+		status = "ok";
+		reg = <0x41>;
+		rx_irq_gpio = <&tlmm 113 0x00>;
+		hall,int3 = <&tlmm 136 0x00>;
+		hall,int4 = <&tlmm 138 0x00>;
+		reverse_chg_ovp_gpio = <&tlmm 47 0x00>;
+		reverse_boost_gpio = <&tlmm 22 0x00>;
+		idt,wpc-det = <&tlmm 145 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "idt_active", "idt_suspend";
+		pinctrl-0 = <&idt_int_active &hall_intr3_active &hall_intr4_active &txon_enable_active &power_good_active &reverse_booset_enable_active>;
+		pinctrl-1 = <&idt_int_suspend &hall_intr3_suspend &hall_intr4_suspend &txon_enable_suspend &power_good_suspend &reverse_booset_enable_suspend>;
 	};
 };
