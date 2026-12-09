@@ -55,8 +55,7 @@
 		reg = <0x0 0x80880000 0x0 0x14000>;
 	};
 
-	cont_splash_mem: cont_splash_region@9c000000 {
-		no-map;
+	splash_memory: splash_region@9c000000 {
 		reg = <0x0 0x9c000000 0x0 0x2300000>;
 		label = "cont_splash_region";
 	};
