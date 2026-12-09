@@ -2849,7 +2849,7 @@
 		clocks = <&rpmhcc RPMH_CXO_CLK>;
 		clock-names = "xo";
 		qcom,proxy-clock-names = "xo";
-		status = "ok";
+		status = "disabled";
 
 		memory-region = <&rproc_spss_mem>;
 		qcom,spss-scsr-bits = <24 25>;
