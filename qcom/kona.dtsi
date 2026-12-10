@@ -973,7 +973,7 @@
 			compatible = "fixed-clock";
 			clock-frequency = <32000>;
 			clock-output-names = "sleep_clk";
-			#clock-cells = <1>;
+			#clock-cells = <0>;
 		};
 
 		usb3_phy_wrapper_gcc_usb30_pipe_clk: usb3-phy-wrapper-gcc-usb30-pipe-clk {
