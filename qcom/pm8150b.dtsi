@@ -16,12 +16,6 @@
 		#address-cells = <2>;
 		#size-cells = <0>;
 
-		pm8150b_revid: qcom,revid@100 {
-			status = "okay";
-			compatible = "qcom,qpnp-revid";
-			reg = <0x100 0x100>;
-		};
-
 		qcom,power-on@800 {
 			compatible = "qcom,qpnp-power-on";
 			reg = <0x800 0x100>;
@@ -89,8 +83,6 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			#cooling-cells = <2>;
-
-			qcom,pmic-revid = <&pm8150b_revid>;
 
 			qcom,thermal-mitigation
 					= <3000000 1500000 1000000 500000>;
@@ -293,7 +285,6 @@
 			compatible = "qcom,fg-gen4";
 			#address-cells = <1>;
 			#size-cells = <1>;
-			qcom,pmic-revid = <&pm8150b_revid>;
 			qcom,pmic-pbs = <&pm8150b_pbs1>;
 			status = "okay";
 
@@ -461,7 +452,6 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			#thermal-sensor-cells = <1>;
-			qcom,pmic-revid = <&pm8150b_revid>;
 		};
 	};
 
