@@ -80,7 +80,10 @@
 		"VA SWR_ADC1", "WCD_TX_OUTPUT",
 		"VA SWR_ADC2", "WCD_TX_OUTPUT",
 		"VA SWR_ADC3", "WCD_TX_OUTPUT";
-	qcom,ext-disp-audio-rx = <0>;
+	qcom,ext-disp-audio-rx = <1>;
+	asoc-codec = <&stub_codec>, <&bolero>, <&ext_disp_audio_codec>;
+	asoc-codec-names = "msm-stub-codec.1", "bolero_codec",
+			   "msm-ext-disp-audio-codec-rx";
 	qcom,wsa-max-devs = <0>;
 	qcom,msm-mbhc-usbc-audio-supported = <1>;
 	qcom,msm-mbhc-hphl-swh = <0>;
