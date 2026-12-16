@@ -481,6 +481,8 @@
 			"rot_vbif_phys";
 		status = "disabled";
 
+		#address-cells = <1>;
+		#size-cells = <1>;
 		#list-cells = <1>;
 
 		qcom,mdss-rot-mode = <1>;

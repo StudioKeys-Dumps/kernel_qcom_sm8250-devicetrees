@@ -8,6 +8,8 @@
 		compatible = "qcom,msm-cvp", "qcom,kona-cvp";
 		status = "ok";
 		reg = <0xab00000 0x100000>;
+		#address-cells = <1>;
+		#size-cells = <1>;
 		interrupts = <GIC_SPI 234 IRQ_TYPE_LEVEL_HIGH>;
 		memory-region = <&pil_cvp_mem>;
 
