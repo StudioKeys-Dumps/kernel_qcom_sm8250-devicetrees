@@ -114,6 +114,10 @@
 	qcom,param-override-seq = <0x67 0x6c 0xc8 0x70 0x73 0x74>;
 };
 
+&usb0 {
+	wakeup-source;
+};
+
 &dwc0 {
 	maximum-speed = "super-speed";
 };
