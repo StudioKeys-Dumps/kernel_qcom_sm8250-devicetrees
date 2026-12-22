@@ -4090,6 +4090,14 @@
 	io-channel-names = "typec_mode";
 };
 
+&wsa_spkr_en1 {
+	status = "disabled";
+};
+
+&wsa_spkr_en2 {
+	status = "disabled";
+};
+
 &qupv3_se3_i2c {
 	status = "ok";
 	/* SPKR PA1 */
