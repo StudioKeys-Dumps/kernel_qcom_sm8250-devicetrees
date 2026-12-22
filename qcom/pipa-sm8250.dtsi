@@ -108,6 +108,16 @@
 			debounce-interval = <300>;
 		};
 	};
+
+	thermal-message {
+		board-sensor = "VIRTUAL-SENSOR";
+		ambient-sensor = "ABT-SENSOR";
+	};
+
+	thermal-screen {
+		panel = <&dsi_m82_42_02_0b_dual_dphy_video
+			 &dsi_m82_36_02_0a_dual_dphy_video>;
+	};
 };
 
 &usb2_phy0 {
