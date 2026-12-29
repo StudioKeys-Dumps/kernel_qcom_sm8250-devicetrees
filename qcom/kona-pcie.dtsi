@@ -109,6 +109,7 @@
 		qcom,boot-option = <0x1>;
 		qcom,aux-clk-freq = <20>; /* 19.2 MHz */
 		qcom,drv-name = "lpass";
+		qcom,l1ss-sleep-disable = <0x1>;
 		qcom,no-l0s-supported;
 		qcom,drv-l1ss-timeout-us = <10000>; /* 10ms */
 		qcom,l1-2-th-scale = <2>; /* 1us */
@@ -385,6 +386,7 @@
 		qcom,boot-option = <0x1>;
 		qcom,aux-clk-freq = <20>; /* 19.2 MHz */
 		qcom,drv-name = "lpass";
+		qcom,l1ss-sleep-disable = <0x1>;
 		qcom,no-l0s-supported;
 		qcom,drv-l1ss-timeout-us = <5000>;
 		qcom,slv-addr-space-size = <0x20000000>;
@@ -694,6 +696,7 @@
 		qcom,boot-option = <0x1>;
 		qcom,aux-clk-freq = <20>; /* 19.2 MHz */
 		qcom,drv-name = "lpass";
+		qcom,l1ss-sleep-disable = <0x1>;
 		qcom,no-l0s-supported;
 		qcom,drv-l1ss-timeout-us = <5000>;
 		qcom,slv-addr-space-size = <0x4000000>;
